@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - elasticsearch # API'miz artık Elasticsearch'ün açılmasını bekleyecek
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.3
+    container_name: coinpredictor_es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false # Geliştirme ortamı için şifreleri devredışı bırakıyoruz
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # Bilgisayarını yormaması için RAM limiti
+    ports:
+      - "9200:9200"

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+pandas
+sqlalchemy
+elasticsearch==8.11.1
+google-generativeai
+ta
+groq
